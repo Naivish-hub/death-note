@@ -213,3 +213,17 @@
       font-size: 1.8rem;
     }
   }
+
+  /* ─── 3D model credit (required by its license) ──────────────────── */
+  .bs2-credit {
+    margin-top: 4rem;
+    text-align: center;
+    font-family: 'IM Fell English', serif;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: rgba(200, 188, 160, 0.6);
+  }
+
+  .bs2-credit a {
+    color: #c8a060;
+  }

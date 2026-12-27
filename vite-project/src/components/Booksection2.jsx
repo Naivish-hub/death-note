@@ -77,6 +77,12 @@ const BookSection2 = () => {
           <span className="bs2-closing-attr">— Light Yagami</span>
           <div className="bs2-closing-line" />
         </div>
+
+        <footer className="bs2-credit">
+          3D book: “<a href="https://sketchfab.com/3d-models/death-note-38e9f0d0c6944557b6ecf2003f5aa4bb" target="_blank" rel="noreferrer">Death Note</a>” by{' '}
+          <a href="https://sketchfab.com/ayoub.oumahou" target="_blank" rel="noreferrer">CG.oum</a>, licensed under{' '}
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Textures compressed.
+        </footer>
       </div>
 
       <svg className="bs2-bg-sigil" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">

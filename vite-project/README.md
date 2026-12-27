@@ -46,3 +46,7 @@ Phones held upright get versions cropped to the middle of the picture. Use the H
 | `hero-upright-av1-1080` | 608:1080 | 30 | 8 | AV1 command |
 
 Browsers cache these files for a day, so give a new video new file names. If its length or frame rate differs, update `FPS` and `FRAME_COUNT` in `src/hooks/useScrubVideo.js`.
+
+## Credits
+
+The 3D book is "[Death Note](https://sketchfab.com/3d-models/death-note-38e9f0d0c6944557b6ecf2003f5aa4bb)" by [CG.oum](https://sketchfab.com/ayoub.oumahou), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its textures were compressed to WebP for this site.
