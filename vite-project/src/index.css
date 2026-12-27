@@ -1,0 +1,31 @@
+/* ─── Scroll reveal (see hooks/useReveal.js) ───────── */
+
+[data-reveal].is-visible {
+  opacity: 1;
+  animation: reveal-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+[data-reveal='line'].is-visible {
+  opacity: 0.5;
+  transform: none;
+  animation-name: reveal-line;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--reveal-x, 0), 32px, 0);
+  }
+}
+
+@keyframes reveal-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal].is-visible {
+    animation: none;
+  }
+}

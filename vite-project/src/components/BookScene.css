@@ -1,0 +1,25 @@
+/* Pinned layer behind the rules text: sticks for the height of its parent,
+   takes no horizontal space and never intercepts pointer events. */
+.book-layer {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.book-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+/* No free margin beside the text (see getSideX in BookCanvas.jsx): the book
+   sits behind it, dimmed so the text stays readable. */
+@media (max-width: 1299px) {
+  .book-layer {
+    opacity: 0.4;
+  }
+}

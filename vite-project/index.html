@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // Phones: start the first, tiny video before anything else (see src/heroSources.js)
+      if (matchMedia('(max-aspect-ratio: 9/16)').matches) {
+        const url = '/video/hero-upright-384.mp4'
+        window.earlyVideo = {
+          url,
+          blob: fetch(url)
+            .then((response) => (response.ok ? response.blob() : null))
+            .catch(() => null),
+        }
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="preload" as="image" type="image/webp" href="/video/hero-poster.webp" fetchpriority="high" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Loaded without holding up the first paint -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&display=swap" media="print" onload="this.media='all'" />
+    <style>
+      /* Opening screen, visible before any script arrives. React replaces it. */
+      body { margin: 0; background: #0a0a0a; }
+      .shell { position: relative; height: 100vh; background: #000 url('/video/hero-poster.webp') center / cover no-repeat; color: #e8e0d0; font-family: 'Cinzel Decorative', Georgia, serif; }
+      .shell-title { position: absolute; left: 5vw; bottom: 16vh; margin: 0; font-size: clamp(2rem, 5.5vw, 4.5rem); font-weight: 700; line-height: 1.1; }
+      .shell-status { position: absolute; left: 5vw; bottom: 10vh; margin: 0; font-size: 0.8rem; letter-spacing: 0.3em; opacity: 0.6; }
+    </style>
+    <title>Project Death Note</title>
+  </head>
+  <body>
+    <div id="root">
+      <div class="shell">
+        <p class="shell-title">There was only<br />darkness.</p>
+        <p class="shell-status">Loading</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

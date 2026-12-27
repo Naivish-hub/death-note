@@ -1,0 +1,370 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background: #0a0a0a;
+  color: #e8e0d0;
+  font-family: 'Cinzel', serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Custom Gothic Scrollbar ──────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+::-webkit-scrollbar-thumb {
+  background: #350808;
+  border-radius: 3px;
+  border: 1px solid rgba(139, 0, 0, 0.2);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8b0000;
+  box-shadow: 0 0 8px rgba(139, 0, 0, 0.6);
+}
+
+/* ─── Hero wrapper ─────────────────────────────────── */
+
+/* Tall scroll track; .dn-hero stays pinned inside it with native sticky */
+.dn-hero-track {
+  position: relative;
+  height: 900vh;
+}
+
+.dn-hero {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  /* First frame of the video, so there is a picture before it loads */
+  background: #000 url('/video/hero-poster.webp') center / cover no-repeat;
+  contain: paint layout;
+}
+
+/* ─── Video ────────────────────────────────────────── */
+
+.dn-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0; /* shown by useScrubVideo; iOS won't play a video with visibility: hidden */
+  display: block;
+}
+
+
+/* ─── Atmospheric overlays ─────────────────────────── */
+
+.dn-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.08) 30%, rgba(0, 0, 0, 0.77) 100%);
+  pointer-events: none;
+  z-index: 1;
+  transform: translateZ(0);
+}
+
+.dn-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 4px 4px;
+  pointer-events: none;
+  z-index: 2;
+  transform: translateZ(0);
+}
+
+.dn-top-fade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 25vh;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.dn-bottom-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 35vh;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ─── Sigil ────────────────────────────────────────── */
+
+.dn-sigil {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.06;
+  width: 40vmin;
+  height: 40vmin;
+}
+
+/* ─── Navbar ───────────────────────────────────────── */
+
+.dn-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 2rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dn-logo {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: #e8e0d0;
+  text-transform: uppercase;
+}
+
+.dn-logo span {
+  color: #8b0000;
+}
+
+.dn-nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.dn-nav-links a {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(232, 224, 208, 0.55);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.dn-nav-links a:hover {
+  color: #c8a060;
+}
+
+/* ─── Corner ornaments ─────────────────────────────── */
+
+.dn-corner {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.dn-corner--tl { top: 5rem;    left: 3rem; }
+.dn-corner--tr { top: 5rem;    right: 3rem;  transform: scaleX(-1); }
+.dn-corner--bl { bottom: 2rem; left: 3rem;   transform: scaleY(-1); }
+.dn-corner--br { bottom: 2rem; right: 5rem;  transform: scale(-1); }
+
+/* ─── Narrative beats ──────────────────────────────── */
+
+.dn-beats {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 0 5vw 12vh;
+}
+
+.dn-beat {
+  position: absolute;
+  bottom: 12vh;
+  left: 5vw;
+  max-width: 52rem;
+  opacity: 0;
+  transition: none;
+  will-change: opacity, transform;
+}
+
+/* Red accent line */
+.dn-beat::before {
+  content: '';
+  position: absolute;
+  left: -2.5rem;
+  top: 0.3rem;
+  width: 1px;
+  height: calc(100% - 0.3rem);
+  background: linear-gradient(to bottom, #8b0000, transparent);
+  opacity: 0.6;
+}
+
+.dn-beat-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: #8b0000;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.dn-beat-headline {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(2rem, 5.5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #e8e0d0;
+  white-space: pre-line;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 40px rgba(0, 0, 0, 0.9), 0 0 80px rgba(0, 0, 0, 0.6);
+  margin-bottom: 1.25rem;
+}
+
+.dn-beat-sub {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: clamp(0.85rem, 1.4vw, 1.1rem);
+  color: rgba(200, 188, 160, 0.72);
+  letter-spacing: 0.03em;
+  line-height: 1.7;
+  max-width: 36rem;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8);
+}
+
+/* ─── Scroll cue ───────────────────────────────────── */
+
+.dn-scroll-cue {
+  position: absolute;
+  bottom: 3.5rem;
+  right: 3rem;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.dn-scroll-cue span {
+  font-family: 'Cinzel', serif;
+  font-size: 0.5rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: rgba(232, 224, 208, 0.3);
+  writing-mode: vertical-rl;
+}
+
+.dn-scroll-line {
+  width: 1px;
+  height: 4rem;
+  background: linear-gradient(to bottom, rgba(139, 0, 0, 0.6), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scaleY(0.6);
+    transform-origin: top;
+  }
+  50% {
+    opacity: 0.9;
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+}
+
+/* ─── HD download status ───────────────────────────── */
+
+.dn-hd {
+  position: absolute;
+  bottom: 1.25rem;
+  right: 3rem;
+  z-index: 8;
+  font-size: 0.55rem;
+  letter-spacing: 0.25em;
+  color: rgba(232, 224, 208, 0.45);
+  /* Only appears when the download takes a while */
+  animation: hd-in 0.6s 2.5s ease-out backwards;
+}
+
+@keyframes hd-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ─── Progress bar ─────────────────────────────────── */
+
+.dn-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(139, 0, 0, 0.15);
+  z-index: 10;
+}
+
+.dn-progress-fill {
+  height: 100%;
+  background: #8b0000;
+  transform-origin: left;
+  transform: scaleX(0);
+  will-change: transform;
+}
+/* ─── Small screens / reduced motion ───────────────── */
+
+@media (max-width: 768px) {
+  .dn-nav {
+    padding: 1.5rem;
+  }
+
+  .dn-nav-links,
+  .dn-corner {
+    display: none;
+  }
+
+  .dn-beat {
+    left: 2.5rem;
+    right: 3.5rem;
+  }
+
+  .dn-beat::before {
+    left: -1.25rem;
+  }
+
+  .dn-hd,
+  .dn-scroll-cue {
+    right: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dn-scroll-line {
+    animation: none;
+  }
+}
